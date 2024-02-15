@@ -1,5 +1,3 @@
-## Using the API
-
 The `GetViewReferenceAddin()` extension method for `Inventor.Aplication` can be used to get the instance of `ViewReferenceAutomation`.
 
 `ViewReferenceAutomation` includes the following methods that can be used:
