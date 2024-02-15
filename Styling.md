@@ -1,5 +1,3 @@
-## Styling
-
 Attribute tags are used to create templates for how the callouts and labels will appear. The `AttributeTags` class contains all the possible tag strings.
 
 | Tag | Description |
