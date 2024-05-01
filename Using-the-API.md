@@ -1,19 +1,6 @@
-The `GetViewReferenceAddin()` extension method for `Inventor.Aplication` can be used to get the instance of `ViewReferenceAutomation`.
-
-`ViewReferenceAutomation` includes the following methods that can be used:
-
-| Method Name                                                  | Description                                                      |
-|--------------------------------------------------------------|------------------------------------------------------------------|
-| CreateReferences(`ViewReferenceSettings`)                    | Adds references to all drawing views using the default settings  |
-| CreateReferences(`DrawingDocument`, `ViewReferenceSettings`) | Adds references to all drawing views using the provided settings |
-| CreateReferences(`DrawingView`)                              | Adds references to the one view using the default settings       |
-| CreateReferences(`DrawingView`, `ViewReferenceSettings`)     | Adds references to the one view using the provided settings      |
-| RemoveReferences(`DrawingDocument`)                          | Removes references from all drawing views                        |
-| RemoveReferences(`DrawingView`)                              | Removes references from the one view                             |
-
 ### Extension Methods
 
-Extension methods on the `DrawingDocument` and `DrawingView` types can also be used. Using these extension methods does not require getting an instance of `ViewReferenceAutomation`.
+Extension methods have been added to the `DrawingDocument` and `DrawingView` types to add and remove View References. Using the `DrawingDocument` methods will modify all drawing views in the document, while using the `DrawingView` methods will only modify that specific view.
 
 #### `DrawingDocument`
 
@@ -35,14 +22,6 @@ Extension methods on the `DrawingDocument` and `DrawingView` types can also be u
 ```csharp
 var dwgDoc = (DrawingDocument)inventorApp.Documents.Open(@"C:\Work\MyDrawing.idw");
 
-//Using ViewReferenceAutomation method
-
-var viewRefAddin = inventorApp.GetViewReferenceAddin();
-
-viewRefAddin.CreateReferences(dwgDoc);
-
-//or using Extension method
-
 dwgDoc.AddViewReferences();
 ```
 
@@ -53,15 +32,6 @@ Imports ViewReference
 
 Dim dwgDoc As DrawingDocument
 dwgDoc = ThisDoc.Document
-
-'Using ViewReferenceAutomation method
-
-Dim viewRefAddin As ViewReferenceAutomation
-viewRefAddin = ThisApplication.GetViewReferenceAddin()
-
-viewRefAddin.CreateReferences(dwgDoc)
-
-'or using Extension method
 
 dwgDoc.AddViewRerences()
 ```
